@@ -1,0 +1,8 @@
+# SpeedType – Kelime İçe Aktarma Örnek Dosyası
+# Format: kelime;seviye(1-3);kategori(Günlük veya Bilişim)
+bulut;1;Günlük
+çizgi;1;Günlük
+yazılım;2;Bilişim
+tasarım;2;Günlük
+verimlilik;3;Günlük
+şifreleme;3;Bilişim
