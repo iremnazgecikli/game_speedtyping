@@ -236,14 +236,6 @@ namespace SpeedType.Forms
             RefreshUserData();
         }
 
-        private void btnWords_Click(object sender, EventArgs e)
-        {
-            using (WordManagerForm wordForm = new WordManagerForm(_settings))
-            {
-                wordForm.ShowDialog(this);
-            }
-        }
-
         private void mnuPickColor_Click(object sender, EventArgs e)
         {
             using (ColorDialog colorDialog = new ColorDialog())
@@ -276,25 +268,6 @@ namespace SpeedType.Forms
             }
         }
 
-        private void mnuSaveSettings_Click(object sender, EventArgs e)
-        {
-            FileManager.SaveSettings(_settings);
-            MessageBox.Show(
-                $"Ayarlar dosyaya kaydedildi:\n{FileManager.SettingsFilePath}",
-                "Dosya Kaydedildi",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
-
-        private void mnuReloadSettings_Click(object sender, EventArgs e)
-        {
-            _isLoading = true;
-            _settings = FileManager.LoadSettings();
-            ApplySettingsToUi();
-            _isLoading = false;
-            MessageBox.Show("Ayarlar dosyadan yeniden yüklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
         private void mnuOpenLog_Click(object sender, EventArgs e)
         {
             try
@@ -318,23 +291,6 @@ namespace SpeedType.Forms
             }
         }
 
-        private void mnuOpenProjectSite_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                // Process sınıfı ile varsayılan tarayıcıda bağlantı açma
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = "https://learn.microsoft.com/tr-tr/dotnet/desktop/winforms/",
-                    UseShellExecute = true
-                });
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Bağlantı açılamadı: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         private void mnuRules_Click(object sender, EventArgs e)
         {
             MessageBox.Show(
@@ -345,17 +301,6 @@ namespace SpeedType.Forms
                 "• Kelimeyi yazdıktan sonra ENTER veya BOŞLUK tuşuna basın.\n" +
                 "• Puan, doğru kelime sayısı + doğruluk oranı (%) + hız (WPM) üzerinden hesaplanır.",
                 "Oyun Kuralları",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
-
-        private void mnuAbout_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show(
-                "SpeedType – Hızlı Yazma Oyunu v1.0\n" +
-                "Görsel Programlama Dersi Dönem Projesi\n\n" +
-                "Teknolojiler: C# Windows Forms (.NET 8), SQLite, WinForms Chart, System.IO",
-                "Hakkında",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }

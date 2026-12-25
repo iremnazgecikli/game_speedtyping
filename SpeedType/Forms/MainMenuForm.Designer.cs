@@ -10,7 +10,6 @@ namespace SpeedType.Forms
         private MenuStrip menuStrip;
         private ToolStripMenuItem mnuGame;
         private ToolStripMenuItem mnuStartGame;
-        private ToolStripMenuItem mnuWordManager;
         private ToolStripSeparator mnuSep1;
         private ToolStripMenuItem mnuLogout;
         private ToolStripMenuItem mnuExit;
@@ -20,13 +19,8 @@ namespace SpeedType.Forms
         private ToolStripMenuItem mnuSettings;
         private ToolStripMenuItem mnuPickColor;
         private ToolStripMenuItem mnuPickFont;
-        private ToolStripSeparator mnuSep2;
-        private ToolStripMenuItem mnuSaveSettings;
-        private ToolStripMenuItem mnuReloadSettings;
         private ToolStripMenuItem mnuHelp;
         private ToolStripMenuItem mnuRules;
-        private ToolStripMenuItem mnuOpenProjectSite;
-        private ToolStripMenuItem mnuAbout;
 
         private NotifyIcon notifyIcon;
         private ContextMenuStrip trayMenu;
@@ -57,7 +51,6 @@ namespace SpeedType.Forms
         private CheckBox chkSound;
         private Button btnStartGame;
         private Button btnStats;
-        private Button btnWords;
 
         protected override void Dispose(bool disposing)
         {
@@ -74,7 +67,6 @@ namespace SpeedType.Forms
             menuStrip = new MenuStrip();
             mnuGame = new ToolStripMenuItem();
             mnuStartGame = new ToolStripMenuItem();
-            mnuWordManager = new ToolStripMenuItem();
             mnuSep1 = new ToolStripSeparator();
             mnuLogout = new ToolStripMenuItem();
             mnuExit = new ToolStripMenuItem();
@@ -84,13 +76,8 @@ namespace SpeedType.Forms
             mnuSettings = new ToolStripMenuItem();
             mnuPickColor = new ToolStripMenuItem();
             mnuPickFont = new ToolStripMenuItem();
-            mnuSep2 = new ToolStripSeparator();
-            mnuSaveSettings = new ToolStripMenuItem();
-            mnuReloadSettings = new ToolStripMenuItem();
             mnuHelp = new ToolStripMenuItem();
             mnuRules = new ToolStripMenuItem();
-            mnuOpenProjectSite = new ToolStripMenuItem();
-            mnuAbout = new ToolStripMenuItem();
 
             trayMenu = new ContextMenuStrip(components);
             trayShow = new ToolStripMenuItem();
@@ -121,7 +108,6 @@ namespace SpeedType.Forms
             chkSound = new CheckBox();
             btnStartGame = new Button();
             btnStats = new Button();
-            btnWords = new Button();
 
             menuStrip.SuspendLayout();
             trayMenu.SuspendLayout();
@@ -138,15 +124,12 @@ namespace SpeedType.Forms
             menuStrip.Name = "menuStrip";
             menuStrip.Size = new Size(920, 26);
 
-            mnuGame.DropDownItems.AddRange(new ToolStripItem[] { mnuStartGame, mnuWordManager, mnuSep1, mnuLogout, mnuExit });
+            mnuGame.DropDownItems.AddRange(new ToolStripItem[] { mnuStartGame, mnuSep1, mnuLogout, mnuExit });
             mnuGame.Text = "Oyun";
 
             mnuStartGame.Text = "Oyunu Başlat";
             mnuStartGame.ShortcutKeys = Keys.F5;
             mnuStartGame.Click += btnStartGame_Click;
-
-            mnuWordManager.Text = "Kelime Havuzu Yönetimi";
-            mnuWordManager.Click += btnWords_Click;
 
             mnuLogout.Text = "Oturumu Kapat";
             mnuLogout.Click += mnuLogout_Click;
@@ -164,7 +147,7 @@ namespace SpeedType.Forms
             mnuOpenLog.Text = "Oyun Log Dosyasını Aç (Not Defteri)";
             mnuOpenLog.Click += mnuOpenLog_Click;
 
-            mnuSettings.DropDownItems.AddRange(new ToolStripItem[] { mnuPickColor, mnuPickFont, mnuSep2, mnuSaveSettings, mnuReloadSettings });
+            mnuSettings.DropDownItems.AddRange(new ToolStripItem[] { mnuPickColor, mnuPickFont });
             mnuSettings.Text = "Ayarlar";
 
             mnuPickColor.Text = "Arka Plan Rengi Seç (ColorDialog)...";
@@ -173,23 +156,11 @@ namespace SpeedType.Forms
             mnuPickFont.Text = "Kelime Yazı Tipi Seç (FontDialog)...";
             mnuPickFont.Click += mnuPickFont_Click;
 
-            mnuSaveSettings.Text = "Ayarları Dosyaya Kaydet";
-            mnuSaveSettings.Click += mnuSaveSettings_Click;
-
-            mnuReloadSettings.Text = "Ayarları Dosyadan Yenile";
-            mnuReloadSettings.Click += mnuReloadSettings_Click;
-
-            mnuHelp.DropDownItems.AddRange(new ToolStripItem[] { mnuRules, mnuOpenProjectSite, mnuAbout });
+            mnuHelp.DropDownItems.AddRange(new ToolStripItem[] { mnuRules });
             mnuHelp.Text = "Yardım";
 
             mnuRules.Text = "Oyun Kuralları";
             mnuRules.Click += mnuRules_Click;
-
-            mnuOpenProjectSite.Text = "Microsoft .NET Belgelerini Aç (Process)";
-            mnuOpenProjectSite.Click += mnuOpenProjectSite_Click;
-
-            mnuAbout.Text = "Hakkında";
-            mnuAbout.Click += mnuAbout_Click;
 
             // Tray Menu & NotifyIcon
             trayMenu.Items.AddRange(new ToolStripItem[] { trayShow, trayExit });
@@ -280,7 +251,6 @@ namespace SpeedType.Forms
             grpStart.Controls.Add(chkSound);
             grpStart.Controls.Add(btnStartGame);
             grpStart.Controls.Add(btnStats);
-            grpStart.Controls.Add(btnWords);
             grpStart.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             grpStart.Location = new Point(410, 174);
             grpStart.Size = new Size(490, 396);
@@ -363,7 +333,7 @@ namespace SpeedType.Forms
             btnStartGame.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnStartGame.ForeColor = Color.White;
             btnStartGame.Location = new Point(22, 332);
-            btnStartGame.Size = new Size(192, 46);
+            btnStartGame.Size = new Size(264, 46);
             btnStartGame.Text = "OYUNU BAŞLAT";
             btnStartGame.UseVisualStyleBackColor = false;
             btnStartGame.Click += btnStartGame_Click;
@@ -372,25 +342,13 @@ namespace SpeedType.Forms
             btnStats.Cursor = Cursors.Hand;
             btnStats.FlatAppearance.BorderSize = 0;
             btnStats.FlatStyle = FlatStyle.Flat;
-            btnStats.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnStats.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnStats.ForeColor = Color.White;
-            btnStats.Location = new Point(224, 332);
-            btnStats.Size = new Size(118, 46);
+            btnStats.Location = new Point(298, 332);
+            btnStats.Size = new Size(168, 46);
             btnStats.Text = "İstatistikler";
             btnStats.UseVisualStyleBackColor = false;
             btnStats.Click += btnStats_Click;
-
-            btnWords.BackColor = Color.FromArgb(16, 185, 129);
-            btnWords.Cursor = Cursors.Hand;
-            btnWords.FlatAppearance.BorderSize = 0;
-            btnWords.FlatStyle = FlatStyle.Flat;
-            btnWords.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnWords.ForeColor = Color.White;
-            btnWords.Location = new Point(352, 332);
-            btnWords.Size = new Size(114, 46);
-            btnWords.Text = "Kelimeler";
-            btnWords.UseVisualStyleBackColor = false;
-            btnWords.Click += btnWords_Click;
 
             // MainMenuForm
             AutoScaleDimensions = new SizeF(7F, 15F);

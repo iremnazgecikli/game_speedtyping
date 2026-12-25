@@ -156,62 +156,6 @@ namespace SpeedType.Data
             }
         }
 
-        public static void ExportWordsToTxt(string filePath, List<WordItem> words)
-        {
-            using (StreamWriter writer = new StreamWriter(filePath, append: false, Encoding.UTF8))
-            {
-                foreach (WordItem item in words)
-                {
-                    writer.WriteLine($"{item.Text};{item.Level};{item.Category}");
-                }
-            }
-        }
-
-        public static List<WordItem> ImportWordsFromTxt(string filePath, int defaultLevel, string defaultCategory)
-        {
-            List<WordItem> result = new List<WordItem>();
-            using (StreamReader reader = new StreamReader(filePath, Encoding.UTF8))
-            {
-                string line;
-                while ((line = reader.ReadLine()) != null)
-                {
-                    string trimmed = line.Trim();
-                    if (string.IsNullOrWhiteSpace(trimmed) || trimmed.StartsWith("#"))
-                    {
-                        continue;
-                    }
-
-                    string[] parts = trimmed.Split(';');
-                    string word = parts[0].Trim();
-                    if (string.IsNullOrWhiteSpace(word))
-                    {
-                        continue;
-                    }
-
-                    int level = defaultLevel;
-                    if (parts.Length >= 2 && int.TryParse(parts[1].Trim(), out int parsedLevel))
-                    {
-                        level = Math.Max(1, Math.Min(3, parsedLevel));
-                    }
-
-                    string category = defaultCategory;
-                    if (parts.Length >= 3 && !string.IsNullOrWhiteSpace(parts[2]))
-                    {
-                        category = parts[2].Trim();
-                    }
-
-                    result.Add(new WordItem
-                    {
-                        Text = word,
-                        Level = level,
-                        Category = category
-                    });
-                }
-            }
-
-            return result;
-        }
-
         private static string EscapeCsv(string input)
         {
             if (string.IsNullOrEmpty(input))
